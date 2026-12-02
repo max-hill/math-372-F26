@@ -20,5 +20,4 @@ permalink: /exam-information/
 
 ## final exam
     
-- friday, December 18 at 9:45-11:45pm (location: WEB 103)
-
+- friday, December 18 at 9:45-11:45am (location: WEB 103)

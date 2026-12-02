@@ -49,6 +49,10 @@ title: lecture notes
  2026-11-16  |  - | What is a hypothesis test, rejection region, decision errors (chp 8.1)
  2026-11-18  |  - | decision errors (chp 8.1), tests of independence, chi-squared statistic (chp 14.1-14.3)
  2026-11-20  |  - | tests of independence, chi-squared distribution (chp 14.1-14.3)
+ 2026-11-23  |  - | chi-squared tests worksheet
+ 2026-11-25  |  - | chi-squared tests worksheet
+ 2026-11-30  |  - | simple linear regression (chp 12.1, 12.2)
+ 2026-12-02  |  - | simple linear regression, normal equations (chp 12.1, 12.2) 
  
 # other links
 

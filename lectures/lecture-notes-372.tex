@@ -6307,108 +6307,108 @@ doesn't tell us the nature of the relationship.
 What we \textit{can} say, however, is that if $V$ and $CAD$ do not have any
 relationship (causal or otherwise), then they are probabilistically
 independent. This is what tests of independence check for. They ask the
-question \textbf{``Are $A$ and $B$ probabilistically independent?''} They
-don't give us much more information than that.
+question \textbf{``Are $A$ and $B$ probabilistically independent?''} The
+answer is either ``no'' or ``maybe''. They don't give us much more information
+than that.
 
-\end{document}
+
 \newpage
 
 
 
-\subsection{Multinomial distribution}
-Recall that to construct a \textit{binomial distribution}, you flip coins
-$n$ times, and count the number of heads. The coin flip only has two outimes.
-What if, instead of flipping coin, we rolled a dice with $k$ sides, and
-counted the number of times we get $1,2,\ldots,k$? In that case, we get an
-example of what is called \demph{multinomial distribution}. To be precise:
+% \subsection{Multinomial distribution}
+% Recall that to construct a \textit{binomial distribution}, you flip coins
+% $n$ times, and count the number of heads. The coin flip only has two outimes.
+% What if, instead of flipping coin, we rolled a dice with $k$ sides, and
+% counted the number of times we get $1,2,\ldots,k$? In that case, we get an
+% example of what is called \demph{multinomial distribution}. To be precise:
 
-\begin{definition}[Multinomial Distribution]
-  \label{def:multinomial}
-  Consider an experiment with $k$ possible outcomes, labeled $1$ through $k$.
-  These outcomes have probabilities $p_{1},\ldots,p_{k}$, respectively. (So
-  $p_{1}+\cdots+p_{k}=1$). We repeat this experiment $n$ times independently, and define
-  \begin{equation*}
-    X_{i}= (\# \text{ of times outcome $i$ occurs in the $n$ trials})
-  \end{equation*}
-  for each $i=1,\ldots,k$. Then the random vector
-  \begin{equation*}
-    X =
-    \begin{bmatrix}
-      X_{1}\\X_{2}\\\vdots \\ X_{k}
-    \end{bmatrix}
-  \end{equation*}
-  is said to have a \demph{multinomial distribution} with parameters
-  $(p_{1},\ldots,p_{k})$ and number of trials $n$.
-\end{definition}
-
-
-\begin{theorem}
-  \label{thm:chi-squared-theorem--multinomial}
-  Suppose $X=(X_{1},\ldots,X_{k})$ is a multinomial distribution with $n$
-  trials and fixed probabilities $p_{1},\ldots,p_{k}$. Define
-  \begin{equation*}
-    \chi^{2} = \sum_{i=1}^{k} \frac{\left(X_{i}-np_{i}\right)^{2}}{np_{i}}.
-  \end{equation*}
-  When $n$ is large, $\chi^{2}$ has approximately
-  a chi-squared distribution with $d=k-1$ degrees of freedom. 
-\end{theorem}
-
-\begin{remark}
-  The approximation in \cref{thm:chi-squared-theorem--multinomial} is good when
-  $np_{i}\geq 5$ for all $i=1,\ldots,k$.
-\end{remark}
+% \begin{definition}[Multinomial Distribution]
+%   \label{def:multinomial}
+%   Consider an experiment with $k$ possible outcomes, labeled $1$ through $k$.
+%   These outcomes have probabilities $p_{1},\ldots,p_{k}$, respectively. (So
+%   $p_{1}+\cdots+p_{k}=1$). We repeat this experiment $n$ times independently, and define
+%   \begin{equation*}
+%     X_{i}= (\# \text{ of times outcome $i$ occurs in the $n$ trials})
+%   \end{equation*}
+%   for each $i=1,\ldots,k$. Then the random vector
+%   \begin{equation*}
+%     X =
+%     \begin{bmatrix}
+%       X_{1}\\X_{2}\\\vdots \\ X_{k}
+%     \end{bmatrix}
+%   \end{equation*}
+%   is said to have a \demph{multinomial distribution} with parameters
+%   $(p_{1},\ldots,p_{k})$ and number of trials $n$.
+% \end{definition}
 
 
-\begin{example}[Is a dice fair?]
-  We roll a six-sided dice independently $60$ times. The observed counts
-  for faces $1$ through $6$ are
-  \begin{equation*}
-    20,8,8,8,8,8.
-  \end{equation*}
-  At a significance level of $\alpha=.05$, do we have evidence that the die is
-  unfair?
+% \begin{theorem}
+%   \label{thm:chi-squared-theorem--multinomial}
+%   Suppose $X=(X_{1},\ldots,X_{k})$ is a multinomial distribution with $n$
+%   trials and fixed probabilities $p_{1},\ldots,p_{k}$. Define
+%   \begin{equation*}
+%     \chi^{2} = \sum_{i=1}^{k} \frac{\left(X_{i}-np_{i}\right)^{2}}{np_{i}}.
+%   \end{equation*}
+%   When $n$ is large, $\chi^{2}$ has approximately
+%   a chi-squared distribution with $d=k-1$ degrees of freedom. 
+% \end{theorem}
 
-  Let $p_i$ be the probability of rolling face $i$. Our null hypothesis
-  is
-  \begin{equation*}
-    H_0: p_1=\cdots=p_6=1/6.
-  \end{equation*}
-  The alternative hypothesis is:
-  \begin{equation*}
-    H_{a}: \text{at least one face has probability different from $1/6$.}
-  \end{equation*}
+% \begin{remark}
+%   The approximation in \cref{thm:chi-squared-theorem--multinomial} is good when
+%   $np_{i}\geq 5$ for all $i=1,\ldots,k$.
+% \end{remark}
 
-  Under $H_0$, the expected count for each face is $60(1/6)=10$.
-  The observed chi-squared statistic is therefore
-  \begin{equation*}
-    \chi^2
-    = \frac{(20-10)^2}{10} + 5\frac{(8-10)^2}{10}
-    = 12.
-  \end{equation*}
-  Large values of $\chi^2$ indicate that the observed counts are far from the
-  expected counts. By \cref{thm:chi-squared-theorem--multinomial}, $\chi^{2}$ has
-  approximately a chi-squared distribution with $5$ degrees of freedom.
-  Therefore
-  \begin{equation*}
-    \text{$p$-value} = \P(\chi^2_5 \geq 12) = \int_{12}^{\infty}
-    \frac{1}{2^{5/2}\Gamma(5/2)}x^{3/2} e^{-x/2} \, dx
-    \approx 0.035.
-  \end{equation*}
-  Since $0.035<0.05$, we reject $H_0$. These rolls provide evidence
-  that the die is unfair.
-\end{example}
 
-\section{2025-05-01 | Week 15 | Lecture 33}
+% \begin{example}[Is a dice fair?]
+%   We roll a six-sided dice independently $60$ times. The observed counts
+%   for faces $1$ through $6$ are
+%   \begin{equation*}
+%     20,8,8,8,8,8.
+%   \end{equation*}
+%   At a significance level of $\alpha=.05$, do we have evidence that the die is
+%   unfair?
 
-\subsection{Simple linear regression (i.e., finding a best-fit line)}
-\textit{Based on chapter 12.1 in the textbook}
-\label{sec:finding-best-fit-line-with-linear-regression}
+%   Let $p_i$ be the probability of rolling face $i$. Our null hypothesis
+%   is
+%   \begin{equation*}
+%     H_0: p_1=\cdots=p_6=1/6.
+%   \end{equation*}
+%   The alternative hypothesis is:
+%   \begin{equation*}
+%     H_{a}: \text{at least one face has probability different from $1/6$.}
+%   \end{equation*}
+
+%   Under $H_0$, the expected count for each face is $60(1/6)=10$.
+%   The observed chi-squared statistic is therefore
+%   \begin{equation*}
+%     \chi^2
+%     = \frac{(20-10)^2}{10} + 5\frac{(8-10)^2}{10}
+%     = 12.
+%   \end{equation*}
+%   Large values of $\chi^2$ indicate that the observed counts are far from the
+%   expected counts. By \cref{thm:chi-squared-theorem--multinomial}, $\chi^{2}$ has
+%   approximately a chi-squared distribution with $5$ degrees of freedom.
+%   Therefore
+%   \begin{equation*}
+%     \text{$p$-value} = \P(\chi^2_5 \geq 12) = \int_{12}^{\infty}
+%     \frac{1}{2^{5/2}\Gamma(5/2)}x^{3/2} e^{-x/2} \, dx
+%     \approx 0.035.
+%   \end{equation*}
+%   Since $0.035<0.05$, we reject $H_0$. These rolls provide evidence
+%   that the die is unfair.
+% \end{example}
+
+\section{2025-11-30 | Week 15 | Lecture 36}
 \begin{center}
   \begin{tcolorbox}[width=0.9\textwidth, colback=white, colframe=black]
-    \textit{\textbf{The nexus question of this lecture:} How do we find the
-      ``best fit'' line for data?}
+    \textit{\textbf{Topic of this lecture:} Simple linear regression}
+
+    \textit{\textbf{Reading assignment:} 12.1, 12.2}
   \end{tcolorbox}
 \end{center}
+
+\subsection{Simple linear regression (i.e., finding a best-fit line)}
 
 
 Suppose we have four data points taking the form
@@ -6601,15 +6601,15 @@ in matrix form as
     \end{bmatrix}}_{A}
   \underbrace{\begin{bmatrix}
       C\\D
-    \end{bmatrix}}_{x}
+    \end{bmatrix}}_{\mathbf{x}}
   =
   \underbrace{\begin{bmatrix}
       0\\8\\8\\20
-    \end{bmatrix}}_{b}
+    \end{bmatrix}}_{\mathbf{b}}
 \end{equation*}
 or more compactly as
 \begin{equation*}
-  Ax=b.
+  A\mathbf{x}=\mathbf{b}.
 \end{equation*}
 
 % \begin{remark}
@@ -6640,11 +6640,11 @@ The bad news is that there is no choice of $C$ and $D$ for which this equation
 is true (because the data points \textbf{do not lie on a line}).
 
 So
-instead we want $Ax$ be as close as possible to $b$; that is
+instead we want $A\mathbf{x}$ be as close as possible to $\mathbf{b}$; that is
 \begin{equation*}
-  Ax\approx b.
+  A\mathbf{x}\approx \mathbf{b}.
 \end{equation*}
-Since $\mathbf{e}= b-Ax$, we want
+Since $\mathbf{e}= \mathbf{b}-A\mathbf{x}$, we want
 \begin{equation*}
   \mathbf{e} =
   \begin{bmatrix}
@@ -6660,7 +6660,7 @@ values of $C$ and $D$ which give the best fit line $y=C+Dt$ to our data is
 equivalent to finding the values of $C$ and $D$ which \textbf{minimize the the
   length of the residual vector} $\mathbf{e}$.
 
-To do this, we multiply both sides of $Ax=b$ by
+To do this, we multiply both sides of $A\mathbf{x}=\mathbf{b}$ by
 \begin{equation*}
   A^{\top}=
   \begin{bmatrix}
@@ -6670,7 +6670,7 @@ To do this, we multiply both sides of $Ax=b$ by
 \end{equation*}
 This yields the following system of equations, called the \demph{normal equations}:
 \begin{equation}\label{eq:normal-equations}
-  A^{\top}Ax=A^{\top}b.
+  A^{\top}A\mathbf{x}=A^{\top}\mathbf{b}.
 \end{equation}
 Writing out \cref{eq:normal-equations}, we get
 \begin{equation*}
@@ -6696,31 +6696,39 @@ of $\norm{\mathbf{e}}^{2}= e_{1}^{2}+\ldots+e_{4}^{2}$.
 
 
 \newpage
-\section{2026-05-04 | Week 16 | Lecture 34}
-\textit{Based on chapters 12.1 and 12.2 in the textbook}
+\section{2026-12-02 | Week 15 | Lecture 37}
+\begin{center}
+  \begin{tcolorbox}[width=0.9\textwidth, colback=white, colframe=black]
+    \textit{\textbf{Topic of this lecture:} Simple linear regression}
 
-Suppose we are given data $(t_{i},b_{i})$, $i=1,\ldots,n$. The \demph{simple
+    \textit{\textbf{Reading assignment:} chapters 12.1, 12.2}
+  \end{tcolorbox}
+\end{center}
+
+\subsection{Simple linear regression (continued)}
+
+Suppose we are given data $(t_{i},y_{i})$, $i=1,\ldots,n$. The \demph{simple
   linear regression problem} is to find the line $y=C+Dt$ which best fits the
 data.
 
-In this problem, we understand the ``line of best fit'' to the be the line
+In this problem, we understand the ``line of best fit'' to be the line
 $y=C+Dt$ in which $C$ and $D$ are chosen such that the \demph{sum of squared
   errors}
 \begin{equation*}
-  e_{1}^{2}+\ldots+e_{n}^{2}
+  \text{SSE} = e_{1}^{2}+\ldots+e_{n}^{2}
 \end{equation*}
-is minimized. Here, the $e_{i}$'s the the entries of the \demph{residual
-  vector} $e$, defined as:
+is minimized. Here, the $e_{i}$'s are the entries of the \demph{residual
+  vector} $\mathbf{e}$, defined as:
 \begin{equation*}
   \mathbf{e}=
   \begin{bmatrix}
     e_{1}\\\vdots\\e_{n}
   \end{bmatrix}
-  = b-Ax
+  = \mathbf{b}-A\mathbf{x}
 \end{equation*}
 where
 \begin{equation*}
-  b =
+  \mathbf{b} =
   \begin{bmatrix}
     b_{1}\\b_{2}\\\vdots\\b_{n}
   \end{bmatrix}
@@ -6737,22 +6745,20 @@ In the last lecture, we saw that minimizing the sum of squared errors is
 equivalent to minimizing the length of the vector $\mathbf{e}$.
 
 
-We also saw two appraoches to finding the best values for $C$ and $D$. The
+We also saw two approaches to finding the best values for $C$ and $D$. The
 first approach involved calculus. The second approach used linear algebra,
-which which what we'll focus on today. Recall the following definition:
+which we'll focus on today. Recall the following definition:
 
 \begin{definition}[Normal equations]
   The \demph{normal equations} are
   \begin{equation*}
-    A^{\top}Ax= A^{\top}b.
+    A^{\top}A\mathbf{x}= A^{\top}\mathbf{b}.
   \end{equation*}
 \end{definition}
 
 The linear algebra approach is easy to summarize: to find the best fit line
-$y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
-  \begin{bmatrix}
-    C\\D
-  \end{bmatrix}$.
+$y=C+Dt$, set up the normal equation $A^{\top}A\mathbf{x}=A^{\top}\mathbf{b}$
+and solve for $C$ and $D$.
 
 \begin{example}
   Suppose we have the following data:
@@ -6798,7 +6804,7 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
 
   \Fl{Solution:} Consider the equation
   \begin{equation*}
-    Ax = b
+    A\mathbf{x} = \mathbf{b}
   \end{equation*}
   where
   \begin{equation*}
@@ -6811,21 +6817,22 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
       1&2
     \end{bmatrix},
     \quad
-    x =
+    \mathbf{x} =
     \begin{bmatrix}
       C\\D
     \end{bmatrix},
     \quad \text{and} \quad
-    b =
+    \mathbf{b} =
     \begin{bmatrix}
       0\\0\\1\\1\\3
     \end{bmatrix}.
   \end{equation*}
-  Since the data points don't lie on a line, there is no solution (i.e., no
-  values of $C$ and $C$ which make this equation true). So instead, we set up
-  the normal equations
+  Since the data points don't lie on a line, the equation
+  $A\mathbf{x}=\mathbf{b}$ has no solution (i.e., there are no values of $C$
+  and $D$ which make this equation true). So instead, we set up the normal
+  equations
   \begin{equation*}
-    A^{\top}Ax = A^{\top}b
+    A^{\top}A\mathbf{x} = A^{\top}\mathbf{b},
   \end{equation*}
   which are
   \begin{equation*}
@@ -6897,7 +6904,7 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
   \Fl{Question:} Find the best fitting line to the data
   \begin{center}
     \begin{tabular}{c|c}
-      $t$ & $y$ \\
+      $t$ & $b$ \\
       \hline
       $0$ & $1$ \\
       $1$ & $2$ \\
@@ -6917,17 +6924,17 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
       1&4\\
     \end{bmatrix},
     \quad
-    b =
+    \mathbf{b} =
     \begin{bmatrix}
       1\\2\\2\\4\\5
     \end{bmatrix}
     \quad \text{and} \quad 
-    x =
+    \mathbf{x} =
     \begin{bmatrix}
       C\\D
     \end{bmatrix}.
   \end{equation*}
-  Therefore the normal equations $A^{\top}Ax=A^{\top}b$ are
+  Therefore the normal equations $A^{\top}A\mathbf{x}=A^{\top}\mathbf{b}$ are
   \begin{equation*}
     \begin{bmatrix}
       5&10\\
@@ -6954,13 +6961,13 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
 
 \begin{theorem}
   The values $C$ and $D$ which minimize $e_{1}^{2}+\ldots+e_{n}^{2}$, are
-  given by the solution $x=
+  given by the solution $\mathbf{x}=
   \begin{bmatrix}
     C\\D
   \end{bmatrix}
   $ to the normal equations
   \begin{equation*}
-    A^{\top}Ax=A^{\top}b,
+    A^{\top}A\mathbf{x}=A^{\top}\mathbf{b},
   \end{equation*}
   where
   \begin{equation*}
@@ -6972,7 +6979,7 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
       1&t_{n}\\
     \end{bmatrix}
     \quad \text{and} \quad
-    b =
+    \mathbf{b} =
     \begin{bmatrix}
       b_{1}\\b_{2}\\\vdots \\b_{n}
     \end{bmatrix}
@@ -6988,6 +6995,84 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
   equations, then $e=b-Ax$ is orthogonal to $\text{CS}(A)$, which guarantees
   that the the length of the residual vector is minimized.
 \end{proof}
+
+\end{document}
+\newpage
+
+The column space of $A$ is the plane
+\begin{equation*}
+  \text{plane} = \left\{A\mathbf{x} : \mathbf{x} \in \mathbb{R}^{2}\right\}.
+\end{equation*}
+Given $\mathbf{b} \in \mathbb{R}^{3}$, we want to find the point in this plane
+that is closest to $\mathbf{b}$.
+
+\begin{center}
+  \begin{tikzpicture}[
+    >=Latex,
+    line cap=round,
+    line join=round,
+    every node/.style={font=\small}
+    ]
+    % The plane and its spanning vectors.
+    \coordinate (O) at (0,0);
+    \coordinate (U) at (6,0);
+    \coordinate (V) at (8.2,1.8);
+    \coordinate (W) at (2.2,1.8);
+
+    \filldraw[fill=blue!5,draw=blue!40!black] (O) -- (U) -- (V) -- (W) -- cycle;
+
+    \draw[very thick,->,blue!65!black] (O) -- (2.8,0) node[midway,below] {$\mathbf{a}_{1}$};
+    \draw[very thick,->,blue!65!black] (O) -- (1.4,1.145) node[midway,above left] {$\mathbf{a}_{2}$};
+
+    % A general point, the closest point, and the target.
+    \coordinate (P) at (3.5,1.4);
+    \coordinate (Q) at (5.4,1.05);
+    \coordinate (B) at (5.4,3.7);
+
+    \draw[thick,->,blue!65!black] (P) -- (B) node[pos=0.62,left=5pt] {$\mathbf{b}-A\mathbf{x}$};
+
+    \draw[thick,dashed,->,red!70!black] (Q) -- (B) node[midway,right=7pt] {$\mathbf{e}^{\star}=\mathbf{b}-A\mathbf{x}^{\star}$};
+
+    % A right-angle marker at the orthogonal projection.
+    \draw[thin,red!70!black] ($(Q)+(0,0.23)$) -- ($(Q)+(0.23,0.23)$) -- ($(Q)+(0.23,0)$);
+
+    \fill[blue!65!black] (P) circle (1.5pt) node[below left] {$A\mathbf{x}$};
+    \fill[red!70!black] (Q) circle (1.5pt) node[below right] {$A\mathbf{x}^{\star}$};
+    \fill (B) circle (1.5pt) node[above] {$\mathbf{b}$};
+  \end{tikzpicture}
+\end{center}
+
+The point $A\mathbf{x}^{\star}$ is closest to $\mathbf{b}$ precisely when
+the error vector
+\begin{equation*}
+  \mathbf{e}^{\star}=\mathbf{b}-A\mathbf{x}^{\star}
+\end{equation*}
+is perpendicular to the plane. This occurs precisely when
+
+\begin{equation*}
+  \mathbf{a}_{1}\perp \mathbf{e}^{\star} \quad \text{and} \quad \mathbf{a}_{2}\perp \mathbf{e}^{\star}.
+\end{equation*}
+This is equivalent to
+\begin{equation*}
+  \mathbf{a}_{1}\cdot \mathbf{e}^{\star} =0 \quad \text{and} \quad \mathbf{a}_{2}\cdot \mathbf{e}^{\star}=0,
+\end{equation*}
+which we may write in matrix notation as
+\begin{equation*}
+  A^{\top}\mathbf{e}^\star =\mathbf{0}.
+\end{equation*}
+Equivalently
+\begin{equation*}
+  A^{\top}(\mathbf{b}-A\mathbf{x}^\star)=0,
+\end{equation*}
+or
+\begin{equation*}
+  A^{\top}\mathbf{b} - A^{\top}A\mathbf{x}^\star =0
+\end{equation*}
+or
+\begin{equation*}
+  \boxed{A^{\top}A\mathbf{x}^{\star}=A^{\top}\mathbf{b}.}
+\end{equation*}
+These are the \textbf{normal equations}.
 
 
 % Essential to the above approach is the following proposition, which implies
@@ -7012,4 +7097,4 @@ $y=C+Dt$, set up the equation $A^{\top}Ax=A^{\top}b$ and solve it for $x=
 %   that $\ker(A^{\top}A)=\left\{0\right\}$. Therefore $A^{\top}A$ is
 %   invertible.
 % \end{proof}
-\end{document}.
+\end{document}
