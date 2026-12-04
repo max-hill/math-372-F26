@@ -6958,54 +6958,80 @@ and solve for $C$ and $D$.
   \end{equation*}
 \end{example}
 
+\newpage
+\section{2026-12-04 | Week 15 | Lecture 38}
+\begin{center}
+  \begin{tcolorbox}[width=0.9\textwidth, colback=white, colframe=black]
+    \textit{\textbf{Question:} Why does solving the normal equations
+      give the best-fit line? }
+
+    \textit{\textbf{Reading assignment:} 12.2}
+  \end{tcolorbox}
+\end{center}
+
+\Fl{Setting:} Assume we have data $(t_{1},b_{1}),\ldots,(t_{n},b_{n})$. Let
+\begin{equation*}
+  A =
+  \begin{bmatrix}
+    1&t_{1}\\
+    1&t_{2}\\
+    \vdots&\vdots\\
+    1&t_{n}\\
+  \end{bmatrix}
+  \quad \text{and} \quad
+  \mathbf{b} =
+  \begin{bmatrix}
+    b_{1}\\b_{2}\\\vdots \\b_{n}
+  \end{bmatrix}
+\end{equation*}
+The residuals are 
+\begin{equation*}
+  e_{i} = b_{i} - (C+Dt_{i}), \qquad i =1,\ldots,n.
+\end{equation*}
+
+The next theorem says that to find the best-fit line, we need only to solve
+the normal equations.
 
 \begin{theorem}
-  The values $C$ and $D$ which minimize $e_{1}^{2}+\ldots+e_{n}^{2}$, are
-  given by the solution $\mathbf{x}=
+  If  $\mathbf{x}=
   \begin{bmatrix}
     C\\D
   \end{bmatrix}
-  $ to the normal equations
+  $ satisfies the normal equations
   \begin{equation*}
     A^{\top}A\mathbf{x}=A^{\top}\mathbf{b},
   \end{equation*}
-  where
+  then the line
   \begin{equation*}
-    A =
-    \begin{bmatrix}
-      1&t_{1}\\
-      1&t_{2}\\
-      \vdots&\vdots\\
-      1&t_{n}\\
-    \end{bmatrix}
-    \quad \text{and} \quad
-    \mathbf{b} =
-    \begin{bmatrix}
-      b_{1}\\b_{2}\\\vdots \\b_{n}
-    \end{bmatrix}
+    y = C+Dt
   \end{equation*}
+  minimizes the sum of squared errors $e_{1}^{2}+\ldots+e_{n}^{2}$, and is
+  therefore the best-fit line.
   % In particular, the solution is
   % \begin{equation*}
   %   x=(A^{\top}A)^{-1}A^{\top}b
   % \end{equation*}
   % and we call it the \demph{least squares solution} to $Ax=b$.
 \end{theorem}
-\begin{proof}
-  I tried to explain this geometrically. If $x$ is the solution to the normal
-  equations, then $e=b-Ax$ is orthogonal to $\text{CS}(A)$, which guarantees
-  that the the length of the residual vector is minimized.
-\end{proof}
 
-\end{document}
-\newpage
+We want to ``solve'' the equation
+\begin{equation*}
+  A\mathbf{x}\approx \mathbf{b}
+\end{equation*}
+In general, we usually can't get exact equality in the above equation, so
+instead we aim to find $\mathbf{x}$ that makes the left-hand side as close as
+possible to $\mathbf{b}$.
 
-The column space of $A$ is the plane
+
+Let $\mathbf{a}_{1}$ and $\mathbf{a}_{2}$ be the two columns of matrix $A$.
+The consider the plane
 \begin{equation*}
   \text{plane} = \left\{A\mathbf{x} : \mathbf{x} \in \mathbb{R}^{2}\right\}.
 \end{equation*}
-Given $\mathbf{b} \in \mathbb{R}^{3}$, we want to find the point in this plane
+Given $\mathbf{b} \in \mathbb{R}^{n}$, we want to find the point in this plane
 that is closest to $\mathbf{b}$.
 
+Here's the picture:
 \begin{center}
   \begin{tikzpicture}[
     >=Latex,
@@ -7097,4 +7123,417 @@ These are the \textbf{normal equations}.
 %   that $\ker(A^{\top}A)=\left\{0\right\}$. Therefore $A^{\top}A$ is
 %   invertible.
 % \end{proof}
+
+
+\subsection{Examples of finding least squares estimates}
+\begin{example}[Example 11.1 and 11.13 in textbook]
+  Suppose we have the following data:
+  
+  \begin{minipage}{0.35\textwidth}
+    \centering
+    \begin{tabular}{c|c}
+      $x$ & $y$ \\
+      \hline
+      $-2$ & $0$ \\
+      $-1$ & $0$ \\
+      $0$ & $1$ \\
+      $1$ & $1$ \\
+      $2$ & $3$ \\
+    \end{tabular}
+  \end{minipage}
+  \quad \quad
+  \begin{minipage}{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      % axes
+      \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+      \draw[->] (0,-0.2) -- (0,3.4) node[above] {$y$};
+
+      % x-axis ticks
+      \foreach \x in {-2,-1,0,1,2}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {\x};
+
+      % y-axis ticks
+      \foreach \y in {1,2,3}
+      \draw (0.08,\y) -- (-0.08,\y) node[left] {\y};
+
+      % data points
+      \fill (-2,0) circle (2pt);
+      \fill (-1,0) circle (2pt);
+      \fill (0,1) circle (2pt);
+      \fill (1,1) circle (2pt);
+      \fill (2,3) circle (2pt);
+    \end{tikzpicture}
+  \end{minipage}
+
+  \Fl{Part (a):} Use the method of least squares to fit a straight line to
+  this data.
+
+  \fl{Solution:} 
+  \begin{equation*}
+    A =
+    \begin{bmatrix}
+      1&-2\\1&-1\\1&0\\1&1\\1&2
+    \end{bmatrix}
+    \quad
+    \mathbf{x} =
+    \begin{bmatrix}
+      C\\D
+    \end{bmatrix}
+  \end{equation*}
+  our observed data are
+  \begin{equation*}
+    \mathbf{b} =
+    \begin{bmatrix}
+      0\\0\\1\\1\\3
+    \end{bmatrix}.
+  \end{equation*}
+  The normal equations are
+  \begin{equation*}
+    A^{\top}A \mathbf{x} = A^{\top}\mathbf{b}
+  \end{equation*}
+  or
+  \begin{equation*}
+    \begin{bmatrix}
+      1&1&1&1&1\\
+      -2&-1&0&1&2
+    \end{bmatrix}
+    \begin{bmatrix}
+      1&-2\\1&-1\\1&0\\1&1\\1&2
+    \end{bmatrix}
+    \begin{bmatrix}
+      C\\D
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      1&1&1&1&1\\
+      -2&-1&0&1&2
+    \end{bmatrix}
+    \begin{bmatrix}
+      0\\0\\1\\1\\3
+    \end{bmatrix}.
+  \end{equation*}
+  This simplifies to
+  \begin{equation*}
+    \begin{bmatrix}
+      5&0\\
+      0&10
+    \end{bmatrix}
+    \begin{bmatrix}
+      C\\D
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      5\\7
+    \end{bmatrix}
+  \end{equation*}
+  This corresponds to the system
+  \begin{equation*}
+    \begin{bmatrix}
+      5C=5\\
+      10D=7
+    \end{bmatrix}
+  \end{equation*}
+  So $C=1$ and $D=.7$. Hence our best fit regression line is
+  $y=1+.7x$ (shown below).
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      % axes
+      \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+      \draw[->] (0,-0.2) -- (0,3.4) node[above] {$y$};
+
+      % x-axis ticks
+      \foreach \x in {-2,-1,0,1,2}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {\x};
+
+      % y-axis ticks
+      \foreach \y in {1,2,3}
+      \draw (0.08,\y) -- (-0.08,\y) node[left] {\y};
+
+      % regression line
+      \draw[blue, thick, domain=-2.2:2.2] plot (\x, {1 + 0.7*\x});
+
+      % data points
+      \fill (-2,0) circle (2pt);
+      \fill (-1,0) circle (2pt);
+      \fill (0,1) circle (2pt);
+      \fill (1,1) circle (2pt);
+      \fill (2,3) circle (2pt);
+    \end{tikzpicture}
+  \end{center}
+
+  
+  \Fl{Part (b).} Perhaps the relationship between $x$ and $y$ looks more
+  parabolic than linear. We can use the same technique to fit a ``best
+  parabola'' to our data. That is, assume that the underlying relationship
+  between our independent and dependent variables is not
+  \begin{equation*}
+    y \approx C+Dt
+  \end{equation*}
+  but rather
+  \begin{equation*}
+    y \approx C+Dt+Et^{2}.
+  \end{equation*}
+  Our goal is to find $C,D,E$ that minimize the SSE.
+ 
+  \fl{Solution:} Now, our $A$ matrix is
+  \begin{equation*}
+    A =
+    \begin{array}{c@{\quad}c@{\quad}c}
+      \  1\ \ \ \ t\ \ \  t^{2}&  & \\
+      \begin{bmatrix}
+        1 & -2 & 4 \\
+        1 & -1 & 1 \\
+        1 & 0 & 0 \\
+        1 & 1 & 1 \\
+        1 & 2 & 4
+      \end{bmatrix}
+    \end{array}
+  \end{equation*}
+  Hence 
+  \begin{equation*}
+    A^{\top}A =
+    \begin{bmatrix}
+      1&1&1&1&1\\
+      -2&-1&0&1&2\\
+      4&1&0&1&4
+    \end{bmatrix}
+    \begin{bmatrix}
+      1 & -2 & 4 \\
+      1 & -1 & 1 \\
+      1 & 0 & 0 \\
+      1 & 1 & 1 \\
+      1 & 2 & 4
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      5&0&10\\
+      0&10&0\\
+      10&0&34
+    \end{bmatrix}
+  \end{equation*}
+  and
+  \begin{equation*}
+    A^{\top}\mathbf{b} =
+    \begin{bmatrix}
+      1&1&1&1&1\\
+      -2&-1&0&1&2\\
+      4&1&0&1&4
+    \end{bmatrix}
+    \begin{bmatrix}
+      0\\0\\1\\1\\3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      5\\7\\13
+    \end{bmatrix}.
+  \end{equation*}
+  Therefore the normal equations are
+  \begin{equation*}
+    \begin{bmatrix}
+      5&0&10\\
+      0&10&0\\
+      10&0&34
+    \end{bmatrix}
+    \begin{bmatrix}
+      C\\D\\E
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      5\\7\\13
+    \end{bmatrix}
+  \end{equation*}
+  Solving this linear system (e.g., by row reduction) gives $C=8/14$,
+  $D=7/10$, $E=3/14$. Hence, the best-fit parabola is
+  \begin{equation*}
+    y = \frac{8}{14}+\frac{7}{10}t+\frac{3}{14}t^{2}.
+  \end{equation*}
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      % axes
+      \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+      \draw[->] (0,-0.2) -- (0,3.6) node[above] {$y$};
+
+      % x-axis ticks
+      \foreach \x in {-2,-1,0,1,2}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {\x};
+
+      % y-axis ticks
+      \foreach \y in {1,2,3}
+      \draw (0.08,\y) -- (-0.08,\y) node[left] {\y};
+
+      % % linear fit
+      % \draw[blue, thick, domain=-2.2:2.2]
+      % plot (\x, {1 + 0.7*\x});
+
+      % quadratic fit
+      \draw[red, thick, domain=-2.2:2.2]
+      plot (\x, {8/14 + (7/10)*\x + (3/14)*\x*\x});
+
+      % data points
+      \fill (-2,0) circle (2pt);
+      \fill (-1,0) circle (2pt);
+      \fill (0,1) circle (2pt);
+      \fill (1,1) circle (2pt);
+      \fill (2,3) circle (2pt);
+    \end{tikzpicture}
+  \end{center}
+  \Fl{Part (c).} We can keep increasing the degree of our ``best fit''
+  polynomial.
+
+  The best fit cubic polynomial is
+  \begin{equation*}
+    y=\frac{4}{7}+ \frac{5}{12}x + \frac{3}{14}x^{2} + \frac{1}{12}x^{3}
+  \end{equation*}
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      % axes
+      \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+      \draw[->] (0,-0.2) -- (0,3.6) node[above] {$y$};
+
+      % x-axis ticks
+      \foreach \x in {-2,-1,0,1,2}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {\x};
+
+      % y-axis ticks
+      \foreach \y in {1,2,3}
+      \draw (0.08,\y) -- (-0.08,\y) node[left] {\y};
+
+      % % linear fit
+      % \draw[blue, thick, domain=-2.2:2.2]
+      % plot (\x, {1 + 0.7*\x});
+
+      % % quadratic fit
+      % \draw[red, thick, domain=-2.2:2.2]
+      % plot (\x, {8/14 + (7/10)*\x + (3/14)*\x*\x});
+
+      % cubic fit
+      \draw[blue!60!black, thick, domain=-2.2:2.2]
+      plot (\x, {(4/7) + (5/12)*\x + (3/14)*\x*\x + (1/12)*\x*\x*\x});
+
+      % data points
+      \fill (-2,0) circle (2pt);
+      \fill (-1,0) circle (2pt);
+      \fill (0,1) circle (2pt);
+      \fill (1,1) circle (2pt);
+      \fill (2,3) circle (2pt);
+    \end{tikzpicture}
+  \end{center}
+  As we increase the number of paramters, the curve fits the data better and
+  better.
+  
+  If we attempt to fit a degree-four polynomial, something
+  interesting happens. The best fit quartic polynomial is
+  \begin{equation*}
+    y = 1 + \frac{5}{12}x-\frac{17}{24}x^{2}+\frac{1}{12}x^{3}+\frac{5}{24}x^{4}
+  \end{equation*}
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      % axes
+      \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+      \draw[->] (0,-0.2) -- (0,3.6) node[above] {$y$};
+
+      % x-axis ticks
+      \foreach \x in {-2,-1,0,1,2}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {\x};
+
+      % y-axis ticks
+      \foreach \y in {1,2,3}
+      \draw (0.08,\y) -- (-0.08,\y) node[left] {\y};
+
+      % % quadratic fit
+      % \draw[red, thick, domain=-2.2:2.2]
+      % plot (\x, {8/14 + (7/10)*\x + (3/14)*\x*\x});
+
+      % cubic fit
+      \draw[blue!60!black, thick, domain=-2.2:2.2]
+      plot (\x, {(4/7) + (5/12)*\x + (3/14)*\x*\x + (1/12)*\x*\x*\x});
+
+      % quartic fit
+      \draw[green!60!black, thick, domain=-2.2:2.2]
+      plot (\x, {1 + (5/12)*\x - (17/24)*\x*\x + (1/12)*\x*\x*\x + (5/24)*\x*\x*\x*\x});
+
+      % data points
+      \fill (-2,0) circle (2pt);
+      \fill (-1,0) circle (2pt);
+      \fill (0,1) circle (2pt);
+      \fill (1,1) circle (2pt);
+      \fill (2,3) circle (2pt);
+    \end{tikzpicture}
+  \end{center}
+  The quartic polynomial fits the data perfectly---that is, the curve
+  interpolates (i.e. passes through) the data. This is an example of how too
+  many parametesr can result in ``overfitting''. This is undesirable, since
+  the goal is to detect an underlying trend or general relationship.
+\end{example}
+\end{document}
+
+Let's return to the following example, where we've fitted a line to four data
+points $(0,0), (1,8), (3,8), (4,10)$ with the assumption of a simple linear
+regression model
+\begin{equation*}
+  Y = \beta_{0}+\beta_{1}x + \epsilon.
+\end{equation*}
+
+By the method of least squares, the best-fit line is
+\begin{equation*}
+  y = \widehat{\beta}_{0}+\widehat{\beta}_{1}x
+\end{equation*}
+where $\hat{\beta}_{\rm LSE} =
+\begin{bmatrix}
+  \widehat{\beta}_{0}\\
+  \widehat{\beta}_{1}
+\end{bmatrix}$. Recall from earlier lecture that we found
+$\widehat{\beta}_{0}=1$ and $\widehat{\beta}_{1}=4$.
+
+\begin{center}
+  \begin{tikzpicture}[x=2cm, y=.2cm]
+    % axes
+    \draw[->] (-.2,0) -- (4.3,0) node[right] {$t$}; \draw[->] (0,0) --
+    (0,21.5) node[above] {$y$};
+
+    % x-axis ticks and labels
+    \foreach \x in {0,1,2,3,4} \draw (\x,.2) -- (\x,-0.2) node[below] {\x};
+
+    % y-axis ticks and labels
+    \foreach \y in {8,10,20} \draw (.02,\y) -- (-0.02,\y) node[left] {\y};
+
+    % regression line y = 1 + 4x
+    \draw[blue, dashed, thick] (-.2,.2) -- (4.1,17.4) node[right,blue] {$y=\widehat{\beta}_{0}+\widehat{\beta}_{1}x$} ;
+
+    % residuals (vertical segments)
+    \draw[red,thick] (0,0) -- (0,1) node[pos=.5, right] {$e_1$};
+    \draw[red,thick] (1,8) -- (1,5) node[pos=.5, right] {$e_2$};
+    \draw[red,thick] (3,8) -- (3,13) node[pos=.5, right] {$e_3$};
+    \draw[red,thick] (4,20) -- (4,17) node[pos=.5, right] {$e_4$};
+
+    % points
+    \fill (0,0) circle[radius=2pt]; \fill (1,8) circle[radius=2pt]
+    node[above,right] {$(1,8)$}; \fill (3,8) circle[radius=2pt]
+    node[above,right] {$(3,8)$}; \fill (4,20) circle[radius=2pt]
+    node[above,right] {$(4,20)$};
+  \end{tikzpicture}
+\end{center}
+
+In doing a regression analysis, our ultimate goal is either to find an
+underlying trend or general relationship between the independent variable $x$
+and the dependent variable $y$. So in this case we may be interested in the
+fact that $\widehat{\beta}_{1}=4>0$, which seems to indicate that there is a
+positive relationship between $x$ and $y$. This inference may seem obvious
+from the data, but we only have $n=4$ data points, so perhaps skepticism is
+warranted.
+
+To evaluate the goodness of this inference, we'd need to apply some statistical
+methods, for example a hypothesis test
+\begin{equation*}
+  H_{0}: \beta_{1}=0 \quad\text{versus}\quad H_{a}:\beta_{1}>0
+\end{equation*}
+or perhaps constructing a 95\% confidence interval
+\begin{equation*}
+  [\widehat{\beta}_{1}-\epsilon, \widehat{\beta}_{1}+\epsilon]
+\end{equation*}
+which could give us plausible values for $\beta_{1}$.
+
+
 \end{document}
