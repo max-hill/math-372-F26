@@ -21,3 +21,7 @@ permalink: /exam-information/
 ## final exam
     
 - friday, December 18 at 9:45-11:45am (location: WEB 103)
+
+[practice-final-exam-1](exams/final-exam/practice-exam-1/practice-final-exam-1.pdf)
+
+[practice-final-exam-2](exams/final-exam/practice-exam-2/practice-final-exam-2.pdf)
