@@ -7467,73 +7467,210 @@ These are the \textbf{normal equations}.
   many parametesr can result in ``overfitting''. This is undesirable, since
   the goal is to detect an underlying trend or general relationship.
 \end{example}
-\end{document}
+\newpage
+\section{2026-12-07 | Week 16 | Lecture 39}
+\subsection{A geometric perspective on statistical models}
+\begin{example}[The Hardy-Weinberg Model]
+  \label{ex:hardy-weinberg-model}
+  Flip two coins simultaneously. The sample space is
+  $S = \left\{\mathtt{HH},\mathtt{HT}, \mathtt{TT}\right\}$. Assume the
+  probability of heads is $p\in [0,1]$. Let $X$ be the number of heads. Then
+  $X\sim \text{Bin}(2,p)$.  The
+  pmf of $X$ is
+  \begin{equation*}
+    \P\left[X=2 \right] 
+    = p^{2}, \quad \P\left[X=1 \right] 
+    = 2p(1-p), \quad \P\left[X=0 \right] 
+    = (1-p)^{2}.
+  \end{equation*}
+  We represent the distribution of $X$ by the vector
+  \begin{equation*}
+    \begin{bmatrix}
+      p^{2}\\
+      2p(1-p)\\
+      (1-p)^{2}
+    \end{bmatrix}\in \R^{3}.
+  \end{equation*}
+  Letting $p$ range over all values between 0 and 1, we obtain a family of
+  distributions
+  \begin{equation*}
+    \mathcal{P} = \left\{
+      \begin{bmatrix}
+        p^{2}\\
+        2p(1-p)\\
+        (1-p)^{2}
+      \end{bmatrix}\in \R^{3}: p\in [0,1]\right\}.
+  \end{equation*}
+  A family of distributions is called a \demph{statistical model}. This
+  statistical model $\mathcal{P}$ is called the \demph{Hardy-Weinberg model},
+  and it is used to model allele frequencies in population genetics.
 
-Let's return to the following example, where we've fitted a line to four data
-points $(0,0), (1,8), (3,8), (4,10)$ with the assumption of a simple linear
-regression model
-\begin{equation*}
-  Y = \beta_{0}+\beta_{1}x + \epsilon.
-\end{equation*}
+  Interestingly,  $\mathcal{P}$ can be regarded as a geometric object
+  (namely, as a subset of 3-dimensional space). Consider the parameterization
+  \begin{equation*}
+    x = \P\left[X=2 \right] = p^{2},
+    \quad
+    y = \P\left[X=1 \right] = 2p(1-p),
+    \quad
+    z = \P\left[X=0 \right] = (1-p)^{2},
+  \end{equation*}
+  as $p$ ranges from $0$ to $1$. Make two observations
+  \begin{itemize}
+    \item Since $x,y,z$ are probabilities, they satisfy
+    \begin{equation}\label{eq:27}
+      \left\{ \begin{array}{l@{}l} x+y+z=1\\
+          0 \leq x,y,z \leq 1. \\  \end{array}\right.
+    \end{equation}
+    The set of points satisfying \cref{eq:27} is the grey triangle on the left
+    (called the ``2-dimensional simplex'').
+    \item  They also satisfy 
+    \begin{equation*}
+      y^{2}-4xz =0,
+    \end{equation*}
+    which is the blue cone on the plot below right.
+  \end{itemize}  
+  \begin{center}
+    \includegraphics[scale=.17]{images/hardy-2}
+    \includegraphics[scale=.17]{images/hardy-1}
+  \end{center}
+  
+  Thus, $\mathcal{P}$ is the blue curve obtained by intersecting the quadric
+  surface $y^{2}-4xz=0$ (the blue cone) with the gray triangle.
 
-By the method of least squares, the best-fit line is
-\begin{equation*}
-  y = \widehat{\beta}_{0}+\widehat{\beta}_{1}x
-\end{equation*}
-where $\hat{\beta}_{\rm LSE} =
-\begin{bmatrix}
-  \widehat{\beta}_{0}\\
-  \widehat{\beta}_{1}
-\end{bmatrix}$. Recall from earlier lecture that we found
-$\widehat{\beta}_{0}=1$ and $\widehat{\beta}_{1}=4$.
+  Suppose $p=.42$. Then
+  \begin{equation*}
+    \begin{bmatrix}
+      x\\y\\z
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      p^{2}\\
+      2p(1-p)\\
+      (1-p)^{2}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      0.1764\\
+      0.4872\\
+      0.3364
+    \end{bmatrix}.
+  \end{equation*}
+  Thus, the true distribution of $X$ is a point on the curve (namely, the red
+  point below).
 
-\begin{center}
-  \begin{tikzpicture}[x=2cm, y=.2cm]
-    % axes
-    \draw[->] (-.2,0) -- (4.3,0) node[right] {$t$}; \draw[->] (0,0) --
-    (0,21.5) node[above] {$y$};
+  Repeat the experiment 100 times, obtaining the random sample
+  $X_{1},\ldots,X_{100}\sim \text{Bin}(2,.42)$. Let
+  \begin{align*}
+    \widehat{x} &= \text{the proportion of samples with two heads}\\
+    \widehat{y} &= \text{the proportion of samples with exactly one heads}\\
+    \widehat{z} &= \text{the proportion of samples with zero heads}
+  \end{align*}
+  I did this and got $\widehat{x}=.13$, $\widehat{y}=.55$, and
+  $\widehat{z}=.32$. This data is the point $(.13,.55,.32)$, plotted in purple
+  below.
+  \begin{center}
+    \includegraphics[scale=.3]{images/hardy-3}
+  \end{center}
+  Notice how the data is ``close'' to the true point on the model. As sample
+  size increases, the purple point will converge to the red point (by the law
+  of large numbers).
 
-    % x-axis ticks and labels
-    \foreach \x in {0,1,2,3,4} \draw (\x,.2) -- (\x,-0.2) node[below] {\x};
+  \Fl{Question:} Suppose I gave you some data, $X_{1},\ldots,X_{100}$, and
+  that I claimed that data came from a coin-flipping experiment with
+  probability of heads $p=.42$. Of course, I could be lying: maybe I actually
+  used a different coin, with $p\neq .42$, or maybe I fabricated the data
+  entirely. How would you go about investigating whether I'm being honest with
+  you about the data really came from a coin-flipping experiment with $p=.42$?
 
-    % y-axis ticks and labels
-    \foreach \y in {8,10,20} \draw (.02,\y) -- (-0.02,\y) node[left] {\y};
+  \Fl{Key idea:} Ask whether the data point is ``close'' to the red point.
+  (Since it is improbable that the observed data will be far away from the
+  true probabilities.)
+  \begin{itemize}
+    \item On one hand, if the data point is close to the red point, then you can't reject
+    the possibility that I'm telling you the truth.
+    
+    \item On the other hand, if the data point is very far away from the red
+    point, then I'm probably lying. Of course,
+    there are two ways that I could be dishonest:
+    \begin{itemize}
+      \item If the data point is (1) close to the curve, but (2) far from the
+      red point, then I'm probably lying that $p=.42$. But you can't reject
+      the possibilty that I flipped a coin with a different value of $p$.
+      \item On the other hand, if the data point far from the entire model
+      curve, (e.g., residing in the red region below), then I'm probably lying
+      about having generated the data by flipping coins.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}
+    \includegraphics[scale=.4]{images/hardy-rejection}
+  \end{center}
+\end{example}
 
-    % regression line y = 1 + 4x
-    \draw[blue, dashed, thick] (-.2,.2) -- (4.1,17.4) node[right,blue] {$y=\widehat{\beta}_{0}+\widehat{\beta}_{1}x$} ;
+% Let's return to the following example, where we've fitted a line to four data
+% points $(0,0), (1,8), (3,8), (4,10)$ with the assumption of a simple linear
+% regression model
+% \begin{equation*}
+%   Y = \beta_{0}+\beta_{1}x + \epsilon.
+% \end{equation*}
 
-    % residuals (vertical segments)
-    \draw[red,thick] (0,0) -- (0,1) node[pos=.5, right] {$e_1$};
-    \draw[red,thick] (1,8) -- (1,5) node[pos=.5, right] {$e_2$};
-    \draw[red,thick] (3,8) -- (3,13) node[pos=.5, right] {$e_3$};
-    \draw[red,thick] (4,20) -- (4,17) node[pos=.5, right] {$e_4$};
+% By the method of least squares, the best-fit line is
+% \begin{equation*}
+%   y = \widehat{\beta}_{0}+\widehat{\beta}_{1}x
+% \end{equation*}
+% where $\hat{\beta}_{\rm LSE} =
+% \begin{bmatrix}
+%   \widehat{\beta}_{0}\\
+%   \widehat{\beta}_{1}
+% \end{bmatrix}$. Recall from earlier lecture that we found
+% $\widehat{\beta}_{0}=1$ and $\widehat{\beta}_{1}=4$.
 
-    % points
-    \fill (0,0) circle[radius=2pt]; \fill (1,8) circle[radius=2pt]
-    node[above,right] {$(1,8)$}; \fill (3,8) circle[radius=2pt]
-    node[above,right] {$(3,8)$}; \fill (4,20) circle[radius=2pt]
-    node[above,right] {$(4,20)$};
-  \end{tikzpicture}
-\end{center}
+% \begin{center}
+%   \begin{tikzpicture}[x=2cm, y=.2cm]
+%     % axes
+%     \draw[->] (-.2,0) -- (4.3,0) node[right] {$t$}; \draw[->] (0,0) --
+%     (0,21.5) node[above] {$y$};
 
-In doing a regression analysis, our ultimate goal is either to find an
-underlying trend or general relationship between the independent variable $x$
-and the dependent variable $y$. So in this case we may be interested in the
-fact that $\widehat{\beta}_{1}=4>0$, which seems to indicate that there is a
-positive relationship between $x$ and $y$. This inference may seem obvious
-from the data, but we only have $n=4$ data points, so perhaps skepticism is
-warranted.
+%     % x-axis ticks and labels
+%     \foreach \x in {0,1,2,3,4} \draw (\x,.2) -- (\x,-0.2) node[below] {\x};
 
-To evaluate the goodness of this inference, we'd need to apply some statistical
-methods, for example a hypothesis test
-\begin{equation*}
-  H_{0}: \beta_{1}=0 \quad\text{versus}\quad H_{a}:\beta_{1}>0
-\end{equation*}
-or perhaps constructing a 95\% confidence interval
-\begin{equation*}
-  [\widehat{\beta}_{1}-\epsilon, \widehat{\beta}_{1}+\epsilon]
-\end{equation*}
-which could give us plausible values for $\beta_{1}$.
+%     % y-axis ticks and labels
+%     \foreach \y in {8,10,20} \draw (.02,\y) -- (-0.02,\y) node[left] {\y};
+
+%     % regression line y = 1 + 4x
+%     \draw[blue, dashed, thick] (-.2,.2) -- (4.1,17.4) node[right,blue] {$y=\widehat{\beta}_{0}+\widehat{\beta}_{1}x$} ;
+
+%     % residuals (vertical segments)
+%     \draw[red,thick] (0,0) -- (0,1) node[pos=.5, right] {$e_1$};
+%     \draw[red,thick] (1,8) -- (1,5) node[pos=.5, right] {$e_2$};
+%     \draw[red,thick] (3,8) -- (3,13) node[pos=.5, right] {$e_3$};
+%     \draw[red,thick] (4,20) -- (4,17) node[pos=.5, right] {$e_4$};
+
+%     % points
+%     \fill (0,0) circle[radius=2pt]; \fill (1,8) circle[radius=2pt]
+%     node[above,right] {$(1,8)$}; \fill (3,8) circle[radius=2pt]
+%     node[above,right] {$(3,8)$}; \fill (4,20) circle[radius=2pt]
+%     node[above,right] {$(4,20)$};
+%   \end{tikzpicture}
+% \end{center}
+
+% In doing a regression analysis, our ultimate goal is either to find an
+% underlying trend or general relationship between the independent variable $x$
+% and the dependent variable $y$. So in this case we may be interested in the
+% fact that $\widehat{\beta}_{1}=4>0$, which seems to indicate that there is a
+% positive relationship between $x$ and $y$. This inference may seem obvious
+% from the data, but we only have $n=4$ data points, so perhaps skepticism is
+% warranted.
+
+% To evaluate the goodness of this inference, we'd need to apply some statistical
+% methods, for example a hypothesis test
+% \begin{equation*}
+%   H_{0}: \beta_{1}=0 \quad\text{versus}\quad H_{a}:\beta_{1}>0
+% \end{equation*}
+% or perhaps constructing a 95\% confidence interval
+% \begin{equation*}
+%   [\widehat{\beta}_{1}-\epsilon, \widehat{\beta}_{1}+\epsilon]
+% \end{equation*}
+% which could give us plausible values for $\beta_{1}$.
 
 
 \end{document}

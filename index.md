@@ -54,6 +54,7 @@ title: lecture notes
  2026-11-30  |  - | simple linear regression (chp 12.1, 12.2)
  2026-12-02  |  - | simple linear regression, normal equations (chp 12.1, 12.2) 
  2026-12-04  |  - | why does solving the normal equations give the best-fit line? also: overfitting (chp 12.1, 12.2) 
+ 2026-12-07  |  - | a geometric perspective on statistical models
  
 # other links
 
